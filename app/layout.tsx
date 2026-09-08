@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import './globals.css';
+import { Terminal } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Python Notebook Guide | CSCI 384',
   description:
@@ -19,9 +20,13 @@ export default function RootLayout({
         </a>
         <header>
           <Link className="brand" href="/">
-            <span className="brand-mark">[ ]</span> Python / Notebook guide
+            <span className="brand-mark">
+              <Terminal size={20} aria-hidden="true" />
+            </span>{' '}
+            Notebook lab <span className="brand-course">/ CSCI 384</span>
           </Link>
-          <nav aria-label="Operating systems">
+          <nav aria-label="Main navigation">
+            <Link href="/concepts">Concepts &amp; map</Link>
             <Link href="/windows">Windows</Link>
             <Link href="/macos">macOS</Link>
             <Link href="/linux">Linux</Link>

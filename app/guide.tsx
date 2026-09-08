@@ -1,5 +1,13 @@
 'use client';
 import Link from 'next/link';
+import { Cloud, Code2, BookOpen, Package, FileCode } from 'lucide-react';
+const methodIcons = {
+  colab: Cloud,
+  vscode: Code2,
+  lab: BookOpen,
+  conda: Package,
+  editor: FileCode,
+};
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import type { ReactNode } from 'react';
 type OS = 'windows' | 'macos' | 'linux';
@@ -310,11 +318,15 @@ export default function Guide({ os }: { os: OS }) {
             ['lab', 'JupyterLab'],
             ['conda', 'Miniconda'],
             ['editor', editor],
-          ].map(([id, label]) => (
-            <TabsTrigger value={id} key={id}>
-              {label}
-            </TabsTrigger>
-          ))}
+          ].map(([id, label]) => {
+            const Icon = methodIcons[id as keyof typeof methodIcons];
+            return (
+              <TabsTrigger value={id} key={id}>
+                <Icon size={20} aria-hidden="true" />
+                {label}
+              </TabsTrigger>
+            );
+          })}
         </TabsList>
         <TabsContent value="colab">
           <div className="path-head">
