@@ -16,6 +16,16 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var t;try{t=localStorage.getItem("notebook-lab-theme")}catch(e){}document.documentElement.dataset.theme=t==="dark"||t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"})()`,

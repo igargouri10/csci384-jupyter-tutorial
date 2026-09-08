@@ -10,7 +10,7 @@
   --border: var(--ink-2a3948);
   --ring: var(--ink-74e4ee);
   --radius: 0.5rem;
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: 'Raleway', Arial, sans-serif;
   --font-mono: Consolas, monospace;
 }
 * {
@@ -21,8 +21,8 @@ body {
   color: var(--foreground);
   background: var(--ink-0b1118);
   font:
-    16px/1.7 Arial,
-    Helvetica,
+    400 16px/1.7 'Raleway',
+    Arial,
     sans-serif;
 }
 a {
@@ -365,7 +365,7 @@ footer {
   color-scheme: dark;
   --background: var(--ink-0b1118);
   --foreground: var(--ink-edf3fa);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: 'Raleway', Arial, sans-serif;
 }
 body {
   background: var(--ink-0b1118);
