@@ -10,6 +10,7 @@ import {
   FolderCode,
   Braces,
 } from 'lucide-react';
+export const dynamic = 'force-static';
 const systems = [
   { id: 'windows', name: 'Windows', desc: 'Windows PC', Icon: Monitor },
   {

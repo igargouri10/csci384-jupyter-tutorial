@@ -35,4 +35,10 @@ The supplied reference page could not be retrieved during development. The desig
 
 ## Hosting
 
-The project uses the Sites/Vinext starter. `.openai/hosting.json` identifies its private Sites preview. The preview is owner-only; students need a separately authorized shared/public deployment before they can access it.
+The public GitHub repository is https://github.com/igargouri10/csci384-jupyter-tutorial.
+
+GitHub Pages builds with `npm run build:pages` and publishes `dist/client` using `.github/workflows/pages.yml`. In repository Settings → Pages, set Source to GitHub Actions. The public site URL is https://igargouri10.github.io/csci384-jupyter-tutorial/ once the deployment succeeds.
+
+The Pages build sets the repository base path and checks that all five pages are exported. `scripts/build-pages.mjs` applies a temporary compatibility fix for base paths and trailing slashes in the pinned Vinext static renderer, then restores the installed file. Revisit this fix when upgrading Vinext.
+
+The default `npm run build` retains the separate Sites/Vinext hosting setup. `.openai/hosting.json` identifies that private preview; it contains no credentials.

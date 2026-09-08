@@ -9,6 +9,7 @@ import {
   ArrowLeftRight,
   ExternalLink,
 } from 'lucide-react';
+export const dynamic = 'force-static';
 export const metadata = {
   title: 'Concepts & relationship map | Python Notebook Guide',
   description:
