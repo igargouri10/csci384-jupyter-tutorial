@@ -1,0 +1,361 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+:root {
+  --background: #fff;
+  --foreground: #172c38;
+  --primary: #17604f;
+  --muted: #f0f4f5;
+  --muted-foreground: #465c68;
+  --border: #d7e1e5;
+  --ring: #17604f;
+  --radius: 0.5rem;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--foreground);
+  background: white;
+  font:
+    16px/1.7 Arial,
+    Helvetica,
+    sans-serif;
+}
+a {
+  color: #17604f;
+  text-underline-offset: 4px;
+}
+a:hover {
+  text-decoration: underline;
+}
+header {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  gap: 24px;
+}
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: #172c38;
+}
+.brand-mark {
+  background: #17604f;
+  color: white;
+  padding: 7px 9px;
+  margin-right: 10px;
+  font-family: monospace;
+}
+nav {
+  display: flex;
+  gap: 24px;
+}
+nav a {
+  font-size: 14px;
+  color: #465c68;
+  text-decoration: none;
+}
+main {
+  max-width: 1128px;
+  margin: 0 auto;
+  padding: 58px 36px 80px;
+}
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: #17604f;
+  margin: 0 0 14px;
+}
+h1 {
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+  margin: 0 0 20px;
+  font-weight: 700;
+}
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.4;
+  margin: 36px 0 20px;
+  font-weight: 700;
+}
+h3 {
+  font-weight: 700;
+  font-size: 1.13rem;
+  margin: 0 0 8px;
+}
+.lead {
+  font-size: 1.15rem;
+  max-width: 710px;
+  color: #465c68;
+  margin: 0 0 36px;
+}
+p {
+  margin: 10px 0 16px;
+}
+.os-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.os-card {
+  display: block;
+  border: 1px solid var(--border);
+  border-top: 3px solid #17604f;
+  padding: 25px;
+  color: #172c38;
+  text-decoration: none;
+  border-radius: 3px;
+}
+.os-card:hover {
+  background: #f1f7f5;
+  text-decoration: none;
+}
+.card-number {
+  font:
+    14px Consolas,
+    monospace;
+  color: #607681;
+}
+.os-card h3 {
+  font-size: 1.65rem;
+  margin-top: 20px;
+}
+.os-card h3 span {
+  float: right;
+  color: #17604f;
+}
+.os-card p {
+  color: #465c68;
+  min-height: 54px;
+}
+.os-card strong {
+  color: #17604f;
+  font-size: 14px;
+}
+.intro {
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+}
+.intro > p {
+  max-width: 780px;
+}
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin: 28px 0;
+}
+.overview p {
+  color: #465c68;
+}
+.note {
+  background: #eff7f3;
+  border-left: 3px solid #17604f;
+  padding: 16px 20px;
+}
+.back {
+  display: inline-block;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+.guide-tabs [data-slot='tabs-list'] {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: auto !important;
+  width: 100%;
+  gap: 10px;
+  background: none;
+  padding: 0;
+  margin: 0 0 28px;
+}
+.guide-tabs [data-slot='tabs-trigger'] {
+  white-space: normal;
+  min-height: 75px;
+  border: 1px solid #cbd8dd;
+  border-radius: 4px;
+  background: #fff;
+  padding: 12px;
+  font-size: 16px;
+  color: #465c68;
+}
+.guide-tabs [data-slot='tabs-trigger'][data-active] {
+  background: #17604f;
+  color: white;
+  border-color: #17604f;
+}
+.guide-tabs [data-slot='tabs-content'] {
+  font-size: 16px;
+}
+.path-head {
+  padding: 25px 28px;
+  background: #f1f5f6;
+  border-top: 3px solid #17604f;
+}
+.path-head h2 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+.path-head p {
+  margin: 0;
+}
+.steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 0;
+  max-width: 850px;
+}
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding: 28px 0 28px 53px;
+  border-bottom: 1px solid var(--border);
+}
+.steps > li:before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 28px;
+  font:
+    15px/2 Consolas,
+    monospace;
+  color: #17604f;
+}
+.steps p {
+  margin: 8px 0 14px;
+}
+code {
+  font-family: Consolas, monospace;
+  background: #edf2f4;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
+pre {
+  background: #142c38;
+  color: #e7f5f6;
+  padding: 19px 22px;
+  overflow: auto;
+  margin: 12px 0;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+.success {
+  color: #17604f;
+  font-weight: 700;
+}
+.help {
+  margin-top: 32px;
+  max-width: 850px;
+}
+.help details {
+  border-bottom: 1px solid var(--border);
+  padding: 15px 0;
+}
+.help summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.resources {
+  margin-top: 28px;
+  font-size: 14px;
+  display: flex;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+footer {
+  border-top: 1px solid var(--border);
+  max-width: 1128px;
+  margin: auto;
+  padding: 25px 36px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 13px;
+  color: #607681;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  padding: 10px;
+  background: white;
+  z-index: 10;
+}
+.skip:focus {
+  top: 0;
+}
+:focus-visible {
+  outline: 3px solid #bc7921;
+  outline-offset: 4px;
+}
+@media (max-width: 720px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+  main {
+    padding: 35px 20px 55px;
+  }
+  .os-grid,
+  .overview {
+    grid-template-columns: 1fr;
+  }
+  .os-card p {
+    min-height: 0;
+  }
+  .os-card h3 {
+    margin-top: 8px;
+  }
+  .guide-tabs [data-slot='tabs-list'] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .guide-tabs [data-slot='tabs-trigger'] {
+    min-height: 58px;
+  }
+  footer {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .steps > li {
+    padding-left: 40px;
+  }
+  .path-head {
+    padding: 20px;
+  }
+}
+@media print {
+  header,
+  footer,
+  .back,
+  [data-slot='tabs-list'] {
+    display: none;
+  }
+  main {
+    padding: 0;
+  }
+  pre {
+    white-space: pre-wrap;
+    color: black;
+    background: #eee;
+  }
+  details {
+    break-inside: avoid;
+  }
+}
