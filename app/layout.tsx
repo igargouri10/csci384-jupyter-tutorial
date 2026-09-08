@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import './globals.css';
+import ThemeToggle from './theme-toggle';
 import { Terminal } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Python Notebook Guide | CSCI 384',
@@ -13,7 +14,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var t;try{t=localStorage.getItem("notebook-lab-theme")}catch(e){}document.documentElement.dataset.theme=t==="dark"||t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"})()`,
+          }}
+        />
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to guide
@@ -31,6 +39,7 @@ export default function RootLayout({
             <Link href="/macos">macOS</Link>
             <Link href="/linux">Linux</Link>
           </nav>
+          <ThemeToggle />
         </header>
         {children}
         <footer>
