@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { Cloud, Code2, BookOpen, Package, FileCode } from 'lucide-react';
 const methodIcons = {
   colab: Cloud,

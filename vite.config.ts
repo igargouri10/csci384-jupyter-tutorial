@@ -36,7 +36,7 @@ const localBindingConfig = {
 
 export default defineConfig(async () => {
   if (process.env.GITHUB_PAGES === 'true') {
-    return { css: { postcss: { plugins: [tailwindcss()] } }, plugins: [vinext()] };
+    return { define: { __SITE_BASE_PATH__: JSON.stringify('/csci384-jupyter-tutorial') }, css: { postcss: { plugins: [tailwindcss()] } }, plugins: [vinext()] };
   }
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool
   // settings; application environment belongs in ignored `.env*` files.
@@ -48,6 +48,7 @@ export default defineConfig(async () => {
   const { cloudflare } = await import('@cloudflare/vite-plugin');
 
   return {
+    define: { __SITE_BASE_PATH__: JSON.stringify('') },
     css: { postcss: { plugins: [tailwindcss()] } },
     server: isCodexSeatbeltSandbox
       ? { watch: { useFsEvents: false, usePolling: true } }
